@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081823">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-eojKDlrtf7mlkqz/P0YQGkonT3VVDgfcIXrv2BUMnqs='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-nXKBMVmxj3OPSbiRF/k6H5LvA3HXaengzD7xsyUhh0o='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>What the average hides · Quantum error correction | MC² Discovery</title>
 <meta name="description" content="Explore 388 settings from Google Willow, try four decoder decisions, and compare two quantum memory designs under hardware limits. An interactive research story from MC² Discovery.">
 <meta property="og:title" content="What the average hides">
@@ -162,7 +162,7 @@ h1 em{font-weight:400;color:var(--mint);font-style:italic;letter-spacing:-.065em
 .illustration .explain{max-width:36ch;margin:1.3rem auto .45rem;font-size:1.04rem;color:var(--ink)}
 .illustration p.micro{max-width:45ch;margin:.55rem auto 0}
 .headline-row{align-items:end;flex-wrap:wrap}
-.story-dek{max-width:58ch;margin:1.38rem 0 2.65rem}
+.story-dek{scroll-margin-top:1.4rem;max-width:58ch;margin:1.38rem 0 2.65rem}
 .headline-row .switch{margin-bottom:.23rem}
 .picker,.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:.74rem}
 .picker{padding:.95rem 0;color:var(--muted);font-size:.93rem}
@@ -221,6 +221,53 @@ button.rule-row[aria-pressed=true]{background:#fcfefa;border-radius:.75rem;box-s
 .full-note summary:before{content:"+ ";font-weight:600}
 .full-note details[open] summary:before{content:"− "}
 .full-note p{margin-top:.67rem;max-width:76ch}
+/* Selection versus scoring. Keyboard and pointer users can reach the same 388 cases. */
+#pairs{margin-top:3rem;padding-top:2.5rem;border-top:1px solid #b7cdc5}
+#pairs h3{font-size:clamp(1.85rem,3.23vw,2.9rem);line-height:1.1}
+#pairs .headline-row{align-items:center}
+.pair-grid{margin:2.2rem 0 1.35rem;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,6rem)}
+#pairPlot{max-width:640px;margin-inline:auto}
+#pairPlot svg{width:100%;height:auto;overflow:visible}
+#pairPlot text{font-size:13px;fill:var(--muted)}
+#pairPlot .axis-title{font-size:14px;fill:var(--ink);font-weight:600}
+#pairPlot .focus-point{font-size:14px;font-weight:600;fill:white}
+#pairPlot .pair-dot{cursor:pointer}
+#pairPlot .pair-dot:hover{fill-opacity:1;stroke:var(--ink);stroke-width:2px}
+#pairs figcaption{max-width:63ch;margin-top:.5rem}
+.pair-pickers,.pair-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+#pairs select{border-radius:8px;background:#fbfcfa;color:var(--ink);border:1px solid #8ba6a3;min-height:43px;padding:.48rem .72rem;max-width:100%;font-size:.96rem;font-weight:600;cursor:pointer}
+#pairStory{font-size:1.08rem}#pairStory b{color:var(--ink)}
+.pair-difference{margin-top:.75rem;color:var(--ink)}.pair-difference strong{color:var(--green)}
+.pair-check{border-top:1px solid #b7cdc5;padding-top:1.5rem;margin-top:1.4rem}
+.pair-check label{display:block;margin-bottom:.64rem}
+#pairGroup{width:100%}
+.pair-controls{justify-content:space-between;gap:.5rem;margin:.8rem 0 .6rem}
+.pair-controls button{border:1px solid #789792;border-radius:50%;width:2.42rem;height:2.42rem;display:grid;place-items:center;color:var(--green)}
+.pair-controls button:hover{background:#f8fdf9}
+.pair-controls button:disabled{opacity:.48}
+.pair-controls svg{width:1.13rem;height:1.13rem}
+#prevPair svg{transform:rotate(180deg)}
+#pairNumber{font-size:.94rem;font-weight:600}
+#pairCounts p{margin-top:.35rem;font-size:.94rem}
+@media(max-width:895px){
+ .pair-grid{gap:1.6rem}
+ #pairPlot text{font-size:16px}
+ #pairPlot .axis-title{font-size:17px}
+}
+@media(max-width:760px){
+ #pairs{margin-top:2.1rem;padding-top:1.75rem}
+ .pair-grid{margin-top:1.3rem;grid-template-columns:1fr;gap:1.4rem}
+ #pairPlot{max-width:490px}
+ .pair-pickers{display:grid;width:100%;grid-template-columns:1fr 1.2fr;gap:.5rem}
+ #pairs select{padding-inline:.36rem;width:100%}
+ #pairCounts{min-height:8rem}
+}
+@media(max-width:400px){
+ #pairPlot text{font-size:17px}
+ #pairPlot .axis-title{font-size:18px}
+ #pairs select{font-size:.93rem}
+ #pairPlot .focus-point{font-size:15px}
+}
 .ibm-layout{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr)}
 #ibmNarrative{color:var(--quiet)}#ibmNarrative strong{font-size:1.09em}
 #basisPick{margin:1.45rem 0 1.2rem}
@@ -417,6 +464,7 @@ body:has(dialog[open]){overflow:hidden}
  .choose-buttons{gap:.55rem}.choose-buttons .pill{padding:.56rem .87rem}
  .choice-side,.score-side{padding:1.35rem}
  #layerPlot .counts,#layerPlot text,#layerPlot .limit{font-size:19px}
+ #intervalPlot text,#intervalPlot text.edge{font-size:20px}
 }
 @media(max-width:367px){
  :root{font-size:15.5px}.mast-inner{gap:.32rem}.mast-inner .brand svg{width:1.35rem}.mast-inner .brand{font-size:1rem}
@@ -428,6 +476,36 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.pair-loss strong{color:var(--rust)}
+.take-actions{display:flex;align-items:center;flex-direction:column;gap:.7rem;flex:none}
+.take-actions .text-link{font-size:.94rem}
+.print-note{margin:1rem 0 0;max-width:87ch}
+#takeaway{display:none}
+@page{margin:12mm}
+@media print{
+ :root,body.brief-print{background:white}
+ body.brief-print>*:not(#takeaway){display:none!important}
+ body.brief-print #takeaway{display:block;--quiet:#334e57;--key:#006455;font-size:10.45pt;line-height:1.33;color:#092230}
+ #takeaway p{max-width:none;text-wrap:pretty}
+ #takeaway p+p{margin-top:4pt}
+ .brief-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.4pt solid var(--ink);padding-bottom:5pt;color:#334e57;font-size:9pt}
+ .brief-head b{font-size:13pt;letter-spacing:-.03em;color:#092230}
+ #takeaway h1{font-size:28pt;letter-spacing:-.047em;margin:9pt 0 4pt}
+ #takeaway h2{font-size:14.5pt;margin:0 0 5pt;letter-spacing:-.03em;line-height:1.08}
+ #takeaway b{color:#102e36}
+ .brief-bar{padding-top:6pt;margin:10pt 0 6pt;border-top:1pt solid #a6bfb9;font:600 8.6pt var(--sans);color:var(--key);letter-spacing:.1em;text-transform:uppercase}
+ .brief-top,.brief-columns{display:grid;grid-template-columns:1.14fr 1fr;gap:15pt}
+ .brief-columns{grid-template-columns:1fr 1.05fr}
+ .brief-tiles svg{width:100%;max-height:97pt}
+ .brief-tiles div{margin:4pt 0 1pt;display:flex;justify-content:space-evenly;gap:3pt;font-size:8.6pt}
+ #takeaway .brief-tiles b:first-child{color:#006354}
+ #takeaway .brief-tiles b:nth-child(2){color:#a43a1e}
+ .brief-tiles small{display:block;text-align:center;font-size:8pt;color:#475f69}
+ #takeaway p.brief-fine{font-size:8.8pt;line-height:1.27;color:#3d5963;margin-top:6pt}
+ .brief-credit{margin-top:10pt;line-height:1.35;border-top:1.2pt solid #163649;padding-top:5pt;font-size:8pt;color:#3d5963}
+ .brief-credit>a{display:inline-block;font-size:9.6pt;color:var(--key);font-weight:600;text-decoration:none;margin-bottom:2pt}
 }
 @media print{
  :root{font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -528,9 +606,9 @@ body:has(dialog[open]){overflow:hidden}
  <div class="rail">
   <div class="chapterline"><span><b>02</b> One real decision</span><span>Google Willow · Archive replay</span></div>
   <div class="headline-row"><h2>Would you switch?</h2><div class="switch" role="group" aria-label="Decoder family" data-family><button data-name="Harmony" aria-pressed="true">Harmony</button><button data-name="Matching" aria-pressed="false">Matching</button></div></div>
-  <p class="intro story-dek">A setting fixes the patch of qubits, the readout and the number of cycles. Use the first 25,000 records to make a choice. The other half will show how that choice performed.</p>
+  <p class="intro story-dek">Harmony and correlated matching are two ways to decode the same measurements. Try either one. Use the first 25,000 records to choose which weights to use. The other half will show how your choice performed.</p>
   <div class="picker">
-   <label for="chosenSetting">Operating setting</label>
+   <label for="chosenSetting">Distance · patch · readout · cycles</label>
    <select id="chosenSetting"></select>
    <div class="shortcuts"><button data-case="loss">Largest setback</button><button data-case="win">Largest gain</button><button data-case="surprise">Unexpected loss</button></div>
   </div>
@@ -549,7 +627,7 @@ body:has(dialog[open]){overflow:hidden}
     <div id="scoreResult" hidden></div>
    </div>
   </div>
-  <p class="footnote">The two halves come from the same files. The full counts were already known before we tried this split. File order does not establish chronology. <button class="text-link" data-open="willow">See the limits of this test</button></p>
+  <p class="footnote">The choices labeled by outcome illustrate known examples. The two halves come from the same files. The full counts were already known before we tried this split. File order does not establish chronology. <button class="text-link" data-open="willow">See the limits of this test</button></p>
  </div>
 </section>
 <section id="rules" class="mist chapter">
@@ -565,6 +643,36 @@ body:has(dialog[open]){overflow:hidden}
   <div class="footnote split-foot"><p>One point is 250 extra errors in 25,000 scoring records. Each bar starts at zero. The longest bar in each column sets that column’s scale.</p>
    <button class="text-link" data-download="rules">All rules <svg class="small-icon" aria-hidden="true"><use href="#down"/></svg></button></div>
   <div id="fullResults" class="full-note"></div>
+  <div id="pairs">
+   <div class="headline-row">
+    <h3>Where did the rule help?</h3>
+    <div class="pair-pickers">
+     <select id="pairFamily" aria-label="Decoder in the comparison"><option>Harmony</option><option>Matching</option></select>
+     <select id="pairRule" aria-label="Switch rule in the comparison"></select>
+    </div>
+   </div>
+   <div class="pair-grid">
+    <figure>
+     <div id="pairPlot"></div>
+     <figcaption class="footnote">Each dot compares learned weights with standard weights in one setting. Right means fewer errors on the first half. Up means fewer on the second. Select a dot or use the controls to inspect it.</figcaption>
+    </figure>
+    <div class="pair-note">
+     <div id="pairStory" aria-live="polite"></div>
+     <div class="pair-check">
+      <label for="pairGroup" class="kicker">Inspect the settings</label>
+      <select id="pairGroup"></select>
+      <div class="pair-controls">
+       <button id="prevPair" aria-label="Previous setting in group"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <span id="pairNumber"></span>
+       <button id="nextPair" aria-label="Next setting in group"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="pairCounts" aria-live="polite"></div>
+     </div>
+    </div>
+   </div>
+   <div class="footnote split-foot"><p>Each half has 25,000 records per setting. The two halves come from a single archive. The difference between rules could change on a new calibration.</p>
+   <button class="text-link" data-download="outcomes">Outcome counts <svg class="small-icon" aria-hidden="true"><use href="#down"/></svg></button></div>
+  </div>
  </div>
 </section>
 <section id="ibm" class="paper chapter">
@@ -627,7 +735,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="change-block">
    <div><span class="kicker">Follow-up · 12,000 fresh trials</span><h3>Does retiming A increase risk?</h3>
     <p>The estimated change was <strong>+0.95 percentage points</strong>. The uncertainty extends above our five-point research limit. Retiming remains an open question.</p></div>
-   <figure><div id="intervalPlot"></div><figcaption class="footnote">Change in worse-basis failure risk, in percentage points. Simultaneous 95% limits.</figcaption></figure>
+   <figure><div id="intervalPlot"></div><figcaption class="footnote">The simultaneous 95% interval runs from −4.72 to +6.61 percentage points. The dashed line marks the five-point limit.</figcaption></figure>
   </div>
   <div id="gridNote"></div>
  </div>
@@ -659,7 +767,11 @@ body:has(dialog[open]){overflow:hidden}
    </div>
   </div>
   <div class="end-note"><div><h3>The next evidence should come from a new calibration.</h3><p>This is a research case study. Customer adoption, savings and device qualification remain untested.</p></div>
-   <button data-open class="pill ink">Explore the evidence <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+   <div class="take-actions">
+    <button id="printBrief" class="pill ink">Print one-page brief <svg aria-hidden="true"><use href="#down"/></svg></button>
+    <button data-open class="text-link">Explore the evidence</button>
+   </div></div>
+   <p class="footnote print-note">Print or save a PDF with the rule, IBM readout, gate limit, decoder and effort assumptions selected above. Your selections stay in this browser.</p>
  </div>
 </section>
 </main>
@@ -667,6 +779,7 @@ body:has(dialog[open]){overflow:hidden}
  <div class="footer-info"><p>Independent analysis of public quantum memory experiments and new simulations on NCSA DeltaAI. December 2026.</p>
  <div><a href="https://doi.org/10.5281/zenodo.13273331">Willow data ↗</a> <a href="https://doi.org/10.5281/zenodo.20768087">IBM data ↗</a> <button data-open class="text-link">Methods &amp; credits</button></div></div>
  </div></footer>
+<article id="takeaway" aria-label="Printable decision brief"></article>
 <dialog id="methods" aria-labelledby="methodTitle">
  <div class="method-top"><span class="kicker">Research notes</span><button id="closeMethods" aria-label="Close methods">Close <b>×</b></button></div>
  <div class="method-body">
@@ -677,6 +790,7 @@ body:has(dialog[open]){overflow:hidden}
    <p>Google Quantum AI recorded 420 settings of 50,000 shots, or 21 million records. We reconstructed the detector events and logical outcomes. We excluded the 28 thirteen-cycle settings to separate calibration data and four settings from an earlier replay. That leaves 388 settings with 19.4 million records.</p>
    <p>We scored Google's archived SI1000 and learned error weights separately for correlated matching and Harmony. Google optimized the weights for matching on smaller patches. Both families use the same records. Full-recording improvements were 207,506 and 131,421 fewer errors respectively. Errors rose in 25 and 42 settings.</p>
    <p>We then specified four rules before splitting the files. We had already seen the totals. For each setting we used the first 25,000 rows to choose the weights and the next 25,000 to score. The opening figure uses the Harmony scoring half, where changing every setting led to 46 regressions. These counts use a different denominator from the full archive. The split is retrospective. It does not provide a test of future calibration drift.</p>
+   <p>In the paired plot each coordinate is the number of errors with standard weights minus errors with learned weights on one half of the setting. The switch rule only uses the first half. The scoring half shows what each choice gained or gave up. When the rule kept standard weights, a negative second-half difference counts as an avoided setback, a positive difference as a missed gain. A zero difference counts as a tie.</p>
    <p>For the two confidence-based rules we calculated exact two-sided Clopper–Pearson limits for the proportions corrected and introduced on the first half. Allocate 0.05 / 1,552 per interval across 388 settings, two families and two proportions. Subtract the lower correction bound from the upper regression bound. Switch only if that upper bound on added risk is strictly below the chosen tolerance. These simultaneous 95% limits assume independent shots with fixed probabilities within each setting. The second-half counts are descriptive.</p>
    <p><a href="https://doi.org/10.5281/zenodo.13273331">Google Quantum AI data (2024) ↗</a> · <a href="https://doi.org/10.1038/s41586-024-08449-y">Source experiment ↗</a></p>
   </details>
@@ -687,7 +801,7 @@ body:has(dialog[open]){overflow:hidden}
   </details>
   <details id="method-lab"><summary>Simulations · Risk and controller limits</summary>
    <p>We used group four of Liu and Marquardt’s AI-assisted search. A and B each have 588 data qubits, 420 check qubits and 176 logical qubits. The published identifiers are <code>b51b14afe214768f</code> and <code>7084834cc57bd76f</code>. We retimed A by moving intact gate groups without changing gate order on any of 1,008 wires. The depth bounds apply only to this scheduling model.</p>
-   <p>The held-out comparison used 2,000 trials per design and basis, 12 rounds, a gate error setting of 0.20% and 0.02% idle noise per inactive wire per two-qubit layer. A block fails if the decoder gives a wrong logical outcome or an unresolved correction. We take the larger X or Z risk. Bounds on the B/A risk ratio divide opposite endpoints of the worst-basis intervals. We use exact binomial intervals with error allowance 0.05 / 4. The primary decision favors B if the upper ratio is below 0.80, or A if the lower ratio exceeds 1.25.</p>
+   <p>The primary decoder uses belief propagation followed by order-zero ordered statistics decoding (BP+OSD-0). The X and Z tests protect complementary types of quantum information. The held-out comparison used 2,000 trials per design and basis, 12 rounds, a gate error setting of 0.20% and 0.02% idle noise per inactive wire per two-qubit layer. A block fails if the decoder gives a wrong logical outcome or an unresolved correction. We take the larger X or Z risk. Bounds on the B/A risk ratio divide opposite endpoints of the worst-basis intervals. We use exact binomial intervals with error allowance 0.05 / 4. The primary decision favors B if the upper ratio is below 0.80, or A if the lower ratio exceeds 1.25.</p>
    <p>The retiming screen used 2,000 fresh trials for each of three schedules and two bases. With 0.05 / 6 per interval, subtract opposite worst-basis limits. To pass, the upper increase must stay below five points and the retimed upper risk below 40%. Only the latter cleared its limit. These locally fixed studies lack external registration.</p>
    <p><a href="https://arxiv.org/abs/2606.24808v2">Liu &amp; Marquardt, v2 ↗</a> · <a href="https://github.com/ziduliu/sce-qldpc/tree/ed180194f08babfbec5b45495ed9ee405e5b2b5e">Source release ↗</a></p>
   </details>
@@ -862,7 +976,7 @@ function inspectWheel(i){
 }
 function jumpToSetting(i){
   hideTip();selectFamily('Harmony',i);
-  $('choose').scrollIntoView({behavior:motion.matches?'instant':'smooth'});
+  document.querySelector('#choose .story-dek').scrollIntoView({behavior:motion.matches?'instant':'smooth'});
   $('chosenSetting').focus({preventScroll:true});
 }
 
@@ -930,6 +1044,7 @@ function drawRules(){
    </button>`).join('');
   $('ruleExplanation').innerHTML=`<h3>${rules[state.rule].label}</h3><p>${rules[state.rule].text} On the scoring half, this rule led to <b>${fmt(r.base-r.net)} errors</b> compared with ${fmt(r.base)} using the standard weights.</p>`;
   $('ruleRisk').innerHTML=`<h3>${r.large} ${r.large===1?'setting':'settings'} up at least one point</h3><p>The largest observed increase was <b>${fmt(r.worst,3)} percentage points</b>. ${state.rule==='everywhere'?'Some individual changes go against the overall gain.':`This rule retained <b>${fmt(r.net*100/ref.net,1)}%</b> of the net gain from switching everywhere. Small differences may not repeat.`}</p>`;
+  drawPairs();
   const who=state.family==='Harmony'?'Harmony':'correlated matching';
   const net=sum(rows[state.family],v=>v.fix-v.add+v.net),lost=rows[state.family].filter(v=>v.fix-v.add+v.net<0).length;
   $('fullResults').innerHTML=`<details><summary>What happens if we look at all 19.4 million records?</summary><p>Switching everywhere for ${who} gave ${fmt(net)} fewer errors overall. There were more errors in ${lost} of 388 settings. The chart above scores each rule on the second half only. The two analyses share records. Confirm a rule on a new calibration before relying on it.</p></details>`;
@@ -940,6 +1055,91 @@ $('ruleOptions').onclick=e=>{
   $('ruleOptions').querySelector('[aria-pressed=true]').focus({preventScroll:true});
 };
 
+
+// The decision uses only the selection half. Both possible scores are recorded.
+const outcomeNames={
+  loss:'Switched · more errors', avoided:'Avoided a setback', missed:'Missed a gain',
+  win:'Switched · fewer errors', tie:'Both weights tied'
+};
+function classify(r,key){
+  if(!r.net)return 'tie';
+  return rules[key].pick(r)?(r.net>0?'win':'loss'):(r.net>0?'missed':'avoided');
+}
+function splitOutcomes(name,key){
+  const grouped=Object.fromEntries(Object.keys(outcomeNames).map(k=>[k,[]]));
+  for(const r of rows[name])grouped[classify(r,key)].push(r);
+  for(const list of Object.values(grouped))list.sort((a,b)=>Math.abs(b.net)-Math.abs(a.net)||a.i-b.i);
+  return grouped;
+}
+const paired={group:'loss',offset:0,items:{}};
+for(const [key,rule] of Object.entries(rules))$('pairRule').add(new Option(rule.label,key));
+function drawPairs(){
+  const key=state.rule,g=splitOutcomes(state.family,key);
+  $('pairFamily').value=state.family;
+  $('pairRule').value=key;
+  const kept=rows[state.family].filter(r=>!rules[key].pick(r)).length;
+  const saved=sum(g.avoided,r=>-r.net),forgone=sum(g.missed,r=>r.net),diff=saved-forgone;
+  $('pairStory').innerHTML=kept?
+    `<p>Keeping standard weights in ${kept} settings avoided <b>${fmt(saved)} extra errors</b> in ${g.avoided.length} settings. It also gave up <b>${fmt(forgone)} possible corrections</b> in ${g.missed.length} settings.${kept>g.avoided.length+g.missed.length?` Both choices tied in the other ${kept-g.avoided.length-g.missed.length}.`:''}</p>
+     <p class="pair-difference${diff<0?' pair-loss':''}"><strong>${fewer(diff)}</strong> than switching everywhere.</p>`:
+    `<p>Switching everywhere helped in <b>${g.win.length} settings</b> and hurt in <b>${g.loss.length}</b>. The two choices tied in ${g.tie.length}.</p>
+     <p class="pair-difference"><strong>${fmt(sum(g.win,r=>r.net))} fewer errors</strong> in the improving settings, offset by ${fmt(sum(g.loss,r=>-r.net))} extra errors elsewhere.</p>`;
+  paired.items=g;paired.offset=0;
+  paired.group=Object.keys(g).find(k=>g[k].length);
+  $('pairGroup').replaceChildren();
+  for(const k of Object.keys(g)){
+    const option=new Option(outcomeNames[k]+' · '+g[k].length,k);
+    option.disabled=g[k].length===0;
+    $('pairGroup').add(option);
+  }
+  drawPairSetting();
+}
+function drawPairSetting(){
+  const list=paired.items[paired.group],r=list[paired.offset],flag=rules[state.rule].pick(r);
+  $('pairGroup').value=paired.group;
+  $('pairNumber').textContent=(paired.offset+1)+' of '+list.length;
+  for(const side of ['prevPair','nextPair'])$(side).disabled=list.length===1;
+  const action=flag?'Used learned weights':'Kept standard weights';
+  $('pairCounts').innerHTML=`<b>${r.label}</b><p>${fewer(r.fix-r.add)} on the first half. ${fewer(r.net)} on the second half.</p><p>${action}. Scoring errors were ${fmt(r.std)} with standard weights and ${fmt(r.learn)} with learned weights.</p>`;
+  const x=n=>66+(n+400)*385/1300,y=n=>340-(n+400)*311/1300;
+  const ticks=[-400,0,400,800];
+  const line=(v)=>`<path d="M${x(v)} 29V340 M66 ${y(v)}H451" stroke="${v===0?'#476b6b':'#c5d5d0'}" stroke-width="${v===0?1.4:1}"/>`;
+  const axes=ticks.map(v=>line(v)+`<text x="${x(v)}" y="363" text-anchor="middle">${signed(v)}</text>
+   <text x="55" y="${y(v)+5}" text-anchor="end">${signed(v)}</text>`).join('');
+  const pointMark=(v,on)=>{
+    const c=on?(v.net<0?rust:v.net>0?green:'#45618b'):'#89a6a3';
+    return `<circle class="pair-dot" data-pair="${v.i}" cx="${x(v.fix-v.add)}" cy="${y(v.net)}" r="${on?4:2.75}" fill="${c}" fill-opacity="${on ? .9 : .48}"><title>${v.label} · ${signed(v.fix-v.add)} and ${signed(v.net)}</title></circle>`;
+  };
+  const off=rows[state.family].filter(v=>classify(v,state.rule)!==paired.group);
+  const dots=off.map(v=>pointMark(v,false)).join('')+list.map(v=>pointMark(v,true)).join('');
+  const cx=x(r.fix-r.add),cy=y(r.net);
+  const hint=cy<y(0)-40?cy+27:cy>y(0)+48&&cy<320?cy+27:cy-25,tx=Math.max(119,Math.min(cx,400));
+  $('pairPlot').innerHTML=`<svg viewBox="-12 0 482 405" role="img" aria-label="Errors avoided with learned weights on the first and second halves of 388 settings. ${outcomeNames[paired.group]}, ${list.length} highlighted.">
+   <rect x="66" y="29" width="385" height="311" fill="#f9fbf7" rx="4"/>${axes}
+   <text class="axis-title" x="258" y="393" text-anchor="middle">First half · net errors avoided</text>
+   <text class="axis-title" transform="translate(4 184) rotate(-90)" text-anchor="middle">Second half · net errors avoided</text>
+   ${dots}
+   <g pointer-events="none">
+    <circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="white" stroke-width="5"/>
+    <circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="#0c2130" stroke-width="2.5"/>
+    <rect x="${tx-50}" width="100" y="${hint-14}" height="27" rx="4" fill="#0c2130"/>
+    <text class="focus-point" x="${tx}" y="${hint+5}" text-anchor="middle">${signed(r.fix-r.add)} / ${signed(r.net)}</text>
+   </g></svg>`;
+}
+$('pairGroup').onchange=()=>{paired.group=$('pairGroup').value;paired.offset=0;drawPairSetting()};
+$('pairFamily').onchange=()=>selectFamily($('pairFamily').value,state.chosen);
+$('pairRule').onchange=()=>{state.rule=$('pairRule').value;drawRules()};
+function walkPair(step){
+  const count=paired.items[paired.group].length;
+  paired.offset=(paired.offset+step+count)%count;drawPairSetting();
+}
+$('prevPair').onclick=()=>walkPair(-1);
+$('nextPair').onclick=()=>walkPair(1);
+$('pairPlot').onclick=e=>{
+  const hit=e.target.closest('[data-pair]');if(!hit)return;
+  const r=rows[state.family][+hit.dataset.pair];
+  paired.group=classify(r,state.rule);paired.offset=paired.items[paired.group].indexOf(r);drawPairSetting();
+};
 
 // IBM. Limit the display to the paired test for chains, grouped by processor.
 const ibmRows=D.ibm.map(([processor,id,basis,trials,before,after,rescued,introduced],i)=>({
@@ -1069,6 +1269,72 @@ function drawEffort(){
 }
 $('hoursSetup').oninput=drawEffort;$('hoursNet').oninput=drawEffort;drawEffort();
 
+// A deliberate print action generates a local one-page handout for the selected scenario.
+function buildBrief(){
+  const name=state.family,key=state.rule,rule=rules[key];
+  const t=totals[name].find(v=>v.key===key),allSwitched=totals[name][0];
+  const model=name==='Harmony'?'Harmony':'Correlated matching';
+  const cap=+$('capacity').value,layer=D.schedule[state.design];
+  const ib=ibmRows.filter(v=>state.basis==='both'||v.basis===state.basis);
+  const before=sum(ib,v=>v.before),after=sum(ib,v=>v.after),imp=ib.filter(v=>v.net>0).length;
+  const risk=c=>Math.max(...['X','Z'].map(b=>D.trial[c+b][state.risk]/D.trial[c+b][2]));
+  const setup=+$('hoursSetup').value,net=+$('hoursNet').value;
+  const depth=c=>Number.isFinite(minDepth(c,cap))?minDepth(c,cap)+' layers':'cannot fit';
+  const tiles=rows[name].map(r=>{
+    const [i,j]=positions.get(r.i),n=rule.pick(r)?r.net:0;
+    const fill=n>0?'#007968':n<0?'#c94d27':'#c9d5d7';
+    return `<rect x="${i*10}" y="${(13-j)*10}" width="8" height="8" rx="1" fill="${fill}"/>`;
+  }).join('');
+  const delta=t.net-allSwitched.net;
+  const compare=key==='everywhere'?'All settings switched. Check the individual losses before a rollout.':
+    `Compared with switching everywhere, the rule yielded ${fewer(delta).toLowerCase()}. The number of setbacks changed from ${allSwitched.worse} to ${t.worse}.`;
+  const grid=D.grid;
+  const gridText=grid?(grid.choice==='inconclusive'?'The four-condition study gave no common decision.':
+                    `${grid.choice} led across the four tested conditions.`):'The larger four-condition study is a separate test.';
+  const site='https://am610.github.io/mc2-qec-story/';
+  $('takeaway').innerHTML=`<div class="brief-head"><b>MC² Discovery</b><span>Research brief &nbsp; / &nbsp; Quantum error correction &nbsp; / &nbsp; December 2026</span></div>
+    <h1>When should a team switch?</h1>
+    <div class="brief-bar">01 &nbsp; Google Willow &nbsp; / &nbsp; Archive replay</div>
+    <div class="brief-top">
+     <div><h2>${model} · ${rule.label}</h2>
+      <p>${rule.text} The rule switched ${t.changed} of 388 settings.</p>
+      <p>On 9.7 million scoring records, errors fell from ${fmt(t.base)} to ${fmt(t.base-t.net)}. <b>${fmt(t.net)} fewer errors overall.</b> ${t.large?`Errors rose by at least one percentage point in ${t.large} settings.`:'No setting rose by a full percentage point.'}</p>
+      <p>${compare}</p>
+     </div>
+     <div class="brief-tiles"><svg viewBox="0 0 278 138">${tiles}</svg>
+      <div><b>${t.better} better</b><b>${t.worse} worse</b><b>${t.same} unchanged</b></div>
+      <small>One square per setting. Four gaps mark exclusions.</small></div>
+    </div>
+    <p class="brief-fine">Each setting used 25,000 rows for selection and 25,000 for scoring. The full totals were known before this split. Recorded results may change on a new calibration.</p>
+    <div class="brief-bar">02 &nbsp; IBM &nbsp; / &nbsp; Separate archive replay</div>
+    <h2>${imp} of ${ib.length} recordings improved · ${state.basis==='both'?'Both readouts':state.basis+' readout'}</h2>
+    <p>Training on two devices and testing on the third changed chain errors from ${fmt(before)} to ${fmt(after)} across ${fmt(sum(ib,v=>v.trials))} outcomes. ${ib.length-imp?'Both setbacks occurred in the X readout.':'All selected recordings improved.'} Several chains can share a run.</p>
+    <div class="brief-bar">03 &nbsp; Controller fit and reliability &nbsp; / &nbsp; Simulation</div>
+    <div class="brief-columns">
+     <div><h2>${cap} gates at once</h2>
+      <p>Minimum depth in the intact-group model<br><b>A · ${depth('A')} &nbsp; / &nbsp; B · ${depth('B')}</b></p>
+      <p>${names[state.design]} peaks at ${Math.max(...layer)} gates. ${Math.max(...layer)>cap?'It exceeds the selected limit.':'It fits the selected limit.'} Retiming cuts A’s peak by 20%. The 95% interval for the risk change runs from −4.72 to +6.61 percentage points.</p>
+     </div>
+     <div><h2>${state.risk?'Adapted reference':'BP+OSD-0'} · 8,000 trials</h2>
+      <p>Higher X or Z failure rate on original circuits<br><b>A · ${fmt(100*risk('A'),2)}% &nbsp; / &nbsp; B · ${fmt(100*risk('B'),2)}%</b></p>
+      <p>${state.risk?'The reference is diagnostic. Only BP+OSD-0 informed the decision.':'The B/A ratio was 0.351 with 95% limits of 0.278–0.441. Test B first under the pilot conditions.'} ${gridText}</p>
+     </div>
+    </div>
+    <p class="brief-fine">The selected gate limit affects scheduling only. Simulations used 12 rounds, 0.20% gate error and 0.02% idle noise. Retiming used 12,000 additional trials. Neither design was tested on the archived devices.</p>
+    <div class="brief-bar">04 &nbsp; Next step &nbsp; / &nbsp; Proposed pilot</div>
+    <h2>Review one decision on a new calibration.</h2>
+    <p>Agree on risk, latency and routing limits. Keep the preferred choice hidden. Compare both options on the same labeled inputs and inspect every regression before deployment.</p>
+    <p><b>Illustrative effort.</b> Six reviews × ${net} hours saved per review − ${setup} hours of setup = ${signed(6*net-setup)} hours. These assumptions are hypothetical. Customer savings remain unmeasured.</p>
+    <div class="brief-credit"><a href="${site}">Interactive story · am610.github.io/mc2-qec-story/</a>
+    <div>See the story for measurements, limits and licenses. Adapted <a href="https://doi.org/10.5281/zenodo.13273331">Google Quantum AI</a> and <a href="https://doi.org/10.5281/zenodo.20768087">Samuel Stein</a> data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="https://arxiv.org/abs/2606.24808v2">Liu &amp; Marquardt</a> designs. Independent DeltaAI simulations.</div></div>`;
+}
+$('printBrief').onclick=()=>{
+  buildBrief();document.body.classList.add('brief-print');
+  try{window.print()}catch(e){document.body.classList.remove('brief-print');throw e}
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('brief-print'));
+
 // Evidence downloads are deliberately limited to the fields used by the story.
 const files={
   willow:['Willow settings',
@@ -1077,6 +1343,10 @@ const files={
   rules:['Four switch rules',
     ['decoder','rule','scoring_shots','settings','switched','standard_misses','policy_misses','corrected','introduced','net_fewer','worse','up_at_least_one_pp','max_harm_pp'],
     families.flatMap(k=>totals[k].map(r=>[k,r.key,9700000,388,r.changed,r.base,r.base-r.net,r.corrected,r.introduced,r.net,r.worse,r.large,r.worst]))],
+  outcomes:['Paired outcomes by rule',
+    ['decoder','rule','outcome','settings','net_fewer_for_switched_settings','net_fewer_if_weights_had_changed_everywhere'],
+    families.flatMap(k=>Object.keys(rules).flatMap(rule=>Object.entries(splitOutcomes(k,rule)).map(([kind,group])=>
+      [k,rule,kind,group.length,sum(group,r=>rules[rule].pick(r)?r.net:0),sum(group,r=>r.net)])))],
   ibm:['IBM transfer test',
     ['device','recording','basis','chain_outcomes','fixed_misses','transfer_misses','corrected','introduced','net_fewer'],D.ibm.map(r=>[...r,r[4]-r[5]])],
   layers:['Layer schedules',['layer','published_A','retimed_A','published_B'],D.schedule.A.map((v,i)=>[i+1,v,D.schedule.R[i],D.schedule.B[i]])],
